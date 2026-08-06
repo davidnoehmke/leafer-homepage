@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leafer — Smart Plant Care</title>
+    <meta name="description" content="Leafer helps you keep your plants healthy with smart reminders, tips, and automated watering schedules." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">Leafer</a>
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+          <ul id="nav-list" class="nav-list">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="cta" href="#get-started">Get started</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Keep your plants thriving — automatically</h1>
+            <p class="lead">Leafer uses smart schedules, reminders, and care tips so your plants always get the attention they need.</p>
+            <p class="hero-ctas">
+              <a class="btn primary" href="#get-started">Start free trial</a>
+              <a class="btn ghost" href="#features">See features</a>
+            </p>
+          </div>
+          <div class="hero-image" aria-hidden="true">
+            <div class="plant-card">🌿</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features container">
+        <h2>Features</h2>
+        <div class="feature-grid">
+          <article>
+            <h3>Smart watering</h3>
+            <p>Automate watering schedules based on plant type and local weather.</p>
+          </article>
+          <article>
+            <h3>Care reminders</h3>
+            <p>Get timely reminders for fertilizing, pruning, and repotting.</p>
+          </article>
+          <article>
+            <h3>Plant library</h3>
+            <p>Lookup care guides for thousands of species and save favorites.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="plans" class="plans container">
+        <h2>Plans</h2>
+        <p class="muted">Simple pricing — scale as you grow.</p>
+        <div class="plans-grid">
+          <div class="plan">
+            <h3>Free</h3>
+            <p class="price">$0</p>
+            <ul>
+              <li>Up to 3 plants</li>
+              <li>Email reminders</li>
+            </ul>
+            <a class="btn" href="#get-started">Choose</a>
+          </div>
+          <div class="plan popular">
+            <h3>Pro</h3>
+            <p class="price">$6 / month</p>
+            <ul>
+              <li>Unlimited plants</li>
+              <li>Smart watering &amp; weather sync</li>
+            </ul>
+            <a class="btn primary" href="#get-started">Choose</a>
+          </div>
+          <div class="plan">
+            <h3>Teams</h3>
+            <p class="price">Contact us</p>
+            <ul>
+              <li>Shared gardens</li>
+              <li>Admin controls</li>
+            </ul>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="get-started" class="signup container">
+        <h2>Get started</h2>
+        <form id="signup-form" class="form" aria-label="Signup form">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          <button class="btn primary" type="submit">Start free trial</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© Leafer — built by David Noehmke</p>
+        <nav aria-label="Footer">
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
