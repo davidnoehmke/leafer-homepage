@@ -1,0 +1,122 @@
+/* styles.css — Background + glassmorphism for cards
+   - Full-screen fixed SVG background (vector: stays sharp at any resolution)
+   - Glass style for cards using backdrop-filter and semi-transparent borders
+*/
+:root{
+  --bg-fallback:#0f172a;
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --text: rgba(255,255,255,0.95);
+  --muted: rgba(255,255,255,0.75);
+  --accent: #34d399;
+  --container: 1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--text);
+  background-color:var(--bg-fallback);
+  /* SVG data-uri is vector so it will remain crisp at any resolution */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='g' cx='50%25' cy='20%25' r='80%25'><stop offset='0' stop-color='%236EE7B7'/><stop offset='0.5' stop-color='%2334D399'/><stop offset='1' stop-color='%23065F46'/></radialGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/></svg>");
+  background-attachment: fixed; /* keeps the background fixed while content scrolls */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover; /* cover entire viewport */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+}
+
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:2rem;
+}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;color:var(--text);text-decoration:none;font-size:1.2rem}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:1rem;align-items:center}
+.nav-list a{color:var(--muted);text-decoration:none}
+.cta{padding:.5rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));color:var(--text)}
+
+/* Hero */
+.hero{padding:6rem 0}
+.hero-inner{display:flex;gap:2rem;align-items:center}
+.hero-copy{flex:1}
+.hero-copy h1{font-size:2.4rem;margin:0 0 .5rem}
+.lead{color:var(--muted);margin:0 0 1rem}
+.hero-image{width:320px;height:220px;display:flex;align-items:center;justify-content:center}
+.plant-card{width:220px;height:160px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+
+/* Glassy card base */
+.glass{
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Features */
+.features h2{margin-top:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.feature-grid article{min-height:120px}
+
+/* Plans */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.plan{display:flex;flex-direction:column;gap:.75rem;align-items:flex-start}
+.plan .price{font-weight:700;font-size:1.4rem}
+.plan.popular{outline: 2px solid rgba(255,255,255,0.06);transform:translateY(-6px)}
+
+/* Signup */
+.signup .form{display:flex;gap:.5rem;align-items:center}
+input[type=email]{padding:.6rem .8rem;border-radius:8px;border:none;background:rgba(255,255,255,0.06);color:var(--text);outline: none}
+
+/* Footer */
+.site-footer{padding:2rem 0;color:var(--muted)}
+
+/* Apply glass style to key components */
+.feature-grid article,
+.plan,
+.plant-card,
+#signup-form,
+.header-inner{
+  /* apply glass only where it improves contrast */
+}
+
+/* specifically target element cards to float like glass */
+.feature-grid article,.plan,.plant-card,#signup-form{
+  background: var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  padding:1rem;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 40px rgba(2,6,23,0.5);
+}
+
+/* Small screens */
+@media (max-width:900px){
+  .hero-inner{flex-direction:column}
+  .feature-grid{grid-template-columns:1fr}
+  .plans-grid{grid-template-columns:1fr}
+  .nav-list{display:none}
+  .nav-toggle{display:inline-block}
+}
+
+/* Accessibility: focus styles */
+a:focus,input:focus,button:focus{outline:2px solid rgba(52,211,153,0.7);outline-offset:2px}
